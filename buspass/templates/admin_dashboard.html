@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #0f172a;
+            color: white;
+        }
+
+        /* 🔥 Navbar */
+        .navbar {
+            background: #020617;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar h2 {
+            font-size: 20px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #38bdf8;
+        }
+
+        /* 🔥 Container */
+        .container {
+            padding: 30px;
+        }
+
+        /* 🔥 Cards */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: #1e293b;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            font-size: 16px;
+            margin-bottom: 10px;
+            color: #cbd5f5;
+        }
+
+        .card p {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .card a {
+            display: inline-block;
+            margin-top: 10px;
+            font-size: 13px;
+            color: #38bdf8;
+            text-decoration: none;
+        }
+
+        /* 🔥 Quick Actions */
+        .actions {
+            background: #1e293b;
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        .actions h3 {
+            margin-bottom: 15px;
+        }
+
+        .actions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+        }
+
+        .action-btn {
+            background: #2563eb;
+            padding: 12px;
+            text-align: center;
+            border-radius: 8px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .action-btn:hover {
+            background: #1d4ed8;
+            transform: scale(1.05);
+        }
+
+        .logout {
+            background: #ef4444;
+        }
+
+        .logout:hover {
+            background: #dc2626;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- 🔥 Navbar -->
+<div class="navbar">
+    <h2>Admin Dashboard</h2>
+
+    <div class="nav-links">
+        <a href="/pending-requests/">Pending</a>
+        <a href="/approved-passes/">Approved</a>
+        <a href="/admin-logout/">Logout</a>
+    </div>
+</div>
+
+<div class="container">
+
+    <!-- 🔥 Cards -->
+    <div class="cards">
+
+        <div class="card">
+            <h3>📋 Pending Requests</h3>
+            <p>{{ pending_count }}</p>
+            <a href="/pending-requests/">View Details →</a>
+        </div>
+
+        <div class="card">
+            <h3>✅ Approved Passes</h3>
+            <p>{{ approved_count }}</p>
+            <a href="/approved-passes/">View Details →</a>
+        </div>
+
+    </div>
+
+    <!-- 🔥 Quick Actions -->
+    <div class="actions">
+        <h3>Quick Actions</h3>
+
+        <div class="actions-grid">
+            <a href="/add-student/" class="action-btn">➕ Add Student</a>
+            <a href="/view-students/" class="action-btn">👀 View Students</a>
+            <a href="/add-route/" class="action-btn">➕ Add Route</a>
+            <a href="/view-routes/" class="action-btn">👀 View Routes</a>
+            <a href="/pending-requests/" class="action-btn">📋 Requests</a>
+            <a href="/approved-passes/" class="action-btn">✅ Approved</a>
+    
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Payment</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #020617, #0f172a);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 380px;
+            animation: fadeIn 0.8s ease;
+        }
+
+        h2 {
+            text-align: center;
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        .secure {
+            text-align: center;
+            font-size: 13px;
+            color: #94a3b8;
+            margin-bottom: 15px;
+        }
+
+        .payment-box {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .amount {
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #2563eb;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: #2563eb;
+            outline: none;
+            box-shadow: 0 0 6px rgba(37, 99, 235, 0.4);
+        }
+
+        .row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .row input {
+            flex: 1;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #22c55e;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #16a34a;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            text-decoration: none;
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        .back:hover {
+            color: #38bdf8;
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0; transform: translateY(20px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Payment Page</h2>
+    <div class="secure">🔐 Secure Payment</div>
+
+    <div class="payment-box">
+        <div class="amount">Amount: ₹500</div>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label>Card Number</label>
+            <input type="text" placeholder="1234 5678 9012 3456" required>
+
+            <div class="row">
+                <div>
+                    <label>Expiry</label>
+                    <input type="text" placeholder="MM/YY" required>
+                </div>
+
+                <div>
+                    <label>CVV</label>
+                    <input type="password" placeholder="***" required>
+                </div>
+            </div>
+
+            <button type="submit">💳 Pay Now</button>
+        </form>
+
+        <a href="/my-passes/" class="back">← Back</a>
+    </div>
+
+</div>
+
+</body>
+</html>

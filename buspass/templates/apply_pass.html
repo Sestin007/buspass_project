@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Apply Bus Pass</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 380px;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        h2 {
+            text-align: center;
+            color: white;
+            margin-bottom: 20px;
+            animation: slideDown 0.8s ease;
+        }
+
+        .form-box {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        input:focus, select:focus {
+            border-color: #2563eb;
+            outline: none;
+            box-shadow: 0 0 5px rgba(37, 99, 235, 0.5);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .apply-btn {
+            background: #2563eb;
+            color: white;
+        }
+
+        .apply-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .view-btn {
+            background: #22c55e;
+            color: white;
+        }
+
+        .view-btn:hover {
+            background: #16a34a;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {opacity: 0;}
+            to {opacity: 1;}
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Apply Bus Pass</h2>
+
+    <div class="form-box">
+        <form method="POST">
+            {% csrf_token %}
+
+            <label>Register Number</label>
+            <input type="text" name="register_number" required>
+
+            <label>Route</label>
+            <select name="route" required>
+                {% for route in routes %}
+                <option value="{{ route.id }}">
+                    {{ route.from_location }} → {{ route.to_location }}
+                </option>
+                {% endfor %}
+            </select>
+
+            <label>Start Date</label>
+            <input type="date" name="start_date" required>
+
+            <label>End Date</label>
+            <input type="date" name="end_date" required>
+
+            <div class="btn-group">
+                <button type="submit" class="apply-btn">Apply</button>
+                
+                <a href="/my-passes/" style="flex:1;">
+                    <button type="button" class="view-btn">📄 My Passes</button>
+                </a>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

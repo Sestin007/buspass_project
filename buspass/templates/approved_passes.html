@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Approved Passes</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #0f172a;
+            color: white;
+        }
+
+        /* 🔥 Navbar */
+        .navbar {
+            background: #020617;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar h2 {
+            font-size: 20px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #38bdf8;
+        }
+
+        /* 🔥 Container */
+        .container {
+            padding: 30px;
+        }
+
+        /* 🔥 Table Card */
+        .table-box {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            animation: fadeIn 0.8s ease;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            color: #333;
+        }
+
+        th {
+            background: #22c55e;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+        }
+
+        tr:hover {
+            background: #f1f5f9;
+        }
+
+        /* 🔥 Status Badge */
+        .status-approved {
+            background: #22c55e;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* Animation */
+        @keyframes fadeIn {
+            from {opacity: 0; transform: translateY(20px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- 🔥 Navbar -->
+<div class="navbar">
+    <h2>Approved Passes</h2>
+
+    <div class="nav-links">
+        <a href="/admin-dashboard/">Dashboard</a>
+        <a href="/pending-requests/">Pending</a>
+        <a href="/admin-logout/">Logout</a>
+    </div>
+</div>
+
+<div class="container">
+
+<div class="table-box">
+
+<table>
+<tr>
+    <th>User</th>
+    <th>Pass ID</th>
+    <th>Status</th>
+</tr>
+
+{% for p in approved %}
+<tr>
+    <td>{{ p.user.username }}</td>
+    <td>{{ p.pass_id }}</td>
+    <td>
+        <span class="status-approved">{{ p.status }}</span>
+    </td>
+</tr>
+{% endfor %}
+
+</table>
+
+</div>
+
+</div>
+
+</body>
+</html>

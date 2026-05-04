@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pending Requests</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #0f172a;
+            color: white;
+        }
+
+        /* 🔥 Navbar */
+        .navbar {
+            background: #020617;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar h2 {
+            font-size: 20px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #38bdf8;
+        }
+
+        /* 🔥 Container */
+        .container {
+            padding: 30px;
+        }
+
+        /* 🔥 Table Card */
+        .table-box {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            animation: fadeIn 0.8s ease;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            color: #333;
+        }
+
+        th {
+            background: #2563eb;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+        }
+
+        tr:hover {
+            background: #f1f5f9;
+        }
+
+        /* 🔥 Buttons */
+        .btn {
+            padding: 6px 12px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            margin-right: 5px;
+        }
+
+        .approve {
+            background: #22c55e;
+            color: white;
+        }
+
+        .approve:hover {
+            background: #16a34a;
+        }
+
+        .reject {
+            background: #ef4444;
+            color: white;
+        }
+
+        .reject:hover {
+            background: #dc2626;
+        }
+
+        /* Animation */
+        @keyframes fadeIn {
+            from {opacity: 0; transform: translateY(20px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- 🔥 Navbar -->
+<div class="navbar">
+    <h2>Pending Requests</h2>
+
+    <div class="nav-links">
+        <a href="/admin-dashboard/">Dashboard</a>
+        <a href="/approved-passes/">Approved</a>
+        <a href="/admin-logout/">Logout</a>
+    </div>
+</div>
+
+<div class="container">
+
+<div class="table-box">
+
+<table>
+<tr>
+    <th>User</th>
+    <th>Register No</th>
+    <th>Route</th>
+    <th>Action</th>
+</tr>
+
+{% for p in pending %}
+<tr>
+    <td>{{ p.user.username }}</td>
+    <td>{{ p.student.register_number }}</td>
+    <td>{{ p.route }}</td>
+    <td>
+        <a href="/approve-pass/{{ p.id }}/" class="btn approve"
+           onclick="return confirm('Approve this pass?')">Approve</a>
+
+        <a href="/reject-pass/{{ p.id }}/" class="btn reject"
+           onclick="return confirm('Reject this pass?')">Reject</a>
+    </td>
+</tr>
+{% endfor %}
+
+</table>
+
+</div>
+
+</div>
+
+</body>
+</html>

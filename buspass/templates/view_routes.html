@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>All Routes</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #0f172a;
+            color: white;
+            padding: 30px;
+        }
+
+        /* 🔥 Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            font-size: 22px;
+        }
+
+        .back {
+            text-decoration: none;
+            background: #2563eb;
+            padding: 8px 15px;
+            border-radius: 8px;
+            color: white;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .back:hover {
+            background: #1d4ed8;
+        }
+
+        /* 🔥 Table Container */
+        .container {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            animation: fadeIn 0.8s ease;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            color: #333;
+        }
+
+        th {
+            background: #2563eb;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+        }
+
+        tr:hover {
+            background: #f1f5f9;
+        }
+
+        /* 🔥 Delete Button */
+        .delete-btn {
+            background: #ef4444;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        .delete-btn:hover {
+            background: #dc2626;
+        }
+
+        /* Animation */
+        @keyframes fadeIn {
+            from {opacity: 0; transform: translateY(20px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    <h2>All Routes</h2>
+    <a href="/admin-dashboard/" class="back">← Back</a>
+</div>
+
+<div class="container">
+
+<table>
+<tr>
+    <th>From</th>
+    <th>To</th>
+    <th>Action</th>
+</tr>
+
+{% for r in routes %}
+<tr>
+    <td>{{ r.from_location }}</td>
+    <td>{{ r.to_location }}</td>
+    <td>
+        <a href="/delete-route/{{ r.id }}/" class="delete-btn"
+           onclick="return confirm('Are you sure you want to delete this route?')">
+           Delete
+        </a>
+    </td>
+</tr>
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+</html>
